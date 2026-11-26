@@ -1,0 +1,4 @@
+model,retention_moyenne,pire_retention,chute_moyenne_pct,pire_condition
+yolo_det,0.8854405849378313,0.6942939809148571,11.455941506216872,Surexposition (sévère)
+yolo_seg,0.8630920096797366,0.5991181501689303,13.690799032026332,Surexposition (sévère)
+baseline_opencv,0.8381360615784054,0.09217841863971242,16.186393842159458,Surexposition (sévère)

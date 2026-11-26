@@ -1,0 +1,10 @@
+size,n_gt,recall,model
+small,378,0.042328042328042326,baseline_opencv
+medium,262,0.22519083969465647,baseline_opencv
+large,76,0.34210526315789475,baseline_opencv
+small,378,0.10582010582010581,yolo_det
+medium,262,0.6259541984732825,yolo_det
+large,76,0.8552631578947368,yolo_det
+small,378,0.07142857142857142,yolo_seg
+medium,262,0.5343511450381679,yolo_seg
+large,76,0.7894736842105263,yolo_seg

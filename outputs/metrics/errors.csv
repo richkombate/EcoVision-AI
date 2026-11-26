@@ -1,0 +1,4 @@
+model,tp,fp_background,fp_localization,fp_classification,fp_duplicate,fn,fp
+baseline_opencv,33,2108,132,68,0,683,2308
+yolo_det,194,59,35,113,3,522,210
+yolo_seg,160,42,28,96,0,556,166
