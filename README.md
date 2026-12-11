@@ -319,7 +319,7 @@ rigoureuse (mAP COCO, IoU / Dice, analyse d'erreurs, robustesse) · tests (pytes
 
 ## Auteur
 
-**Yokoti (Paul) WOMBOURE** — Master Informatique et Systèmes (IA & Big Data), École Polytechnique de Lomé, Université de Lomé.
+**Gountande KOMBATE** — Master Informatique option Intelligence artificielle et big-Data (IA & Big Data), École Polytechnique de Lomé, Université de Lomé.
 <!-- Ajoutez ici vos liens : GitHub, LinkedIn -->
 
 Licence du code : MIT (voir `LICENSE`). Les données TACO restent soumises à leur propre licence (voir le dépôt TACO).
