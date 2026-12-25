@@ -182,8 +182,8 @@ Toutes les approches renvoient la même structure `Prediction` et sont évaluée
 Prérequis : Python 3.10 à 3.13, Git ; pour l'entraînement GPU, un GPU NVIDIA avec pilote récent.
 
 ```bash
-git clone https://github.com/<votre-compte>/ecovision-ai.git
-cd ecovision-ai
+git clone https://github.com/richkombate/EcoVision-AI.git
+cd EcoVision-AI
 python -m venv .venv
 ```
 
@@ -257,19 +257,24 @@ d'inférence. Fonctionne sans poids entraînés (baseline seule) et sans planter
 
 ## Résultats
 
-Les résultats sont produits par le notebook (ou `python -m src.evaluate`) dans `outputs/` :
-`metrics/comparison.csv`, `metrics/robustness.csv`, `metrics/acceptance.csv`, `acceptance_report.md` et les figures
-`figures/*.png`. Après votre entraînement complet, remplacez ce tableau par les valeurs de `outputs/acceptance_report.md` :
+Mesures sur les 214 images du jeu de test, tirées de `outputs/metrics/comparison.csv` :
 
 | Modèle | mAP@0.5 | mAP@0.5:0.95 | F1 | IoU (masque) | Latence CPU |
 |---|---|---|---|---|---|
-| Baseline OpenCV | — | — | — | — | — |
-| YOLO11n détection | — | — | — | n/a | — |
-| YOLO11n-seg | — | — | — | — | — |
-| U-Net (PyTorch) | — | — | — | — | — |
+| Baseline OpenCV | 0,007 | 0,005 | 0,02 | 0,17 | 31 ms |
+| YOLO11n détection | **0,228** | **0,158** | **0,35** | n/a | 35 ms |
+| YOLO11n-seg | 0,222 | 0,152 | 0,31 | **0,27** | 65 ms |
+| U-Net (PyTorch) | non évalué | non évalué | non évalué | non évalué | non évalué |
 
-Figures conseillées pour le portfolio (à committer depuis `outputs/figures/`) : `model_comparison.png`, `gt_vs_pred.png`,
-`robustness_heatmap.png`, `threshold_sensitivity.png`, `eda_image_quality.png`.
+![Comparaison des modèles](outputs/figures/model_comparison.png)
+
+- **Par classe** : les bouteilles et canettes sont les mieux détectées (AP@0.5 de 0,50), la classe « divers » reste la plus difficile (0,05).
+- **Par taille** : YOLO détection retrouve 86 % des grands objets, mais 11 % des petits.
+- **Robustesse** : YOLO détection garde en moyenne 89 % de sa performance sous perturbation. La surexposition sévère est le pire cas (69 %).
+
+![Vérité terrain et prédictions](outputs/figures/gt_vs_pred.png)
+
+Les figures et métriques sont régénérées par le notebook ou par `python -m src.evaluate`.
 
 ---
 
