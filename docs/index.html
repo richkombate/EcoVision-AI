@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoVision, détection de déchets</title>
+<meta name="description" content="Déposez une photo : un modèle YOLO11 entraîné sur le jeu TACO y repère les déchets, directement dans votre navigateur.">
+<meta property="og:title" content="EcoVision : repérez les déchets sur une photo">
+<meta property="og:description" content="Démo interactive de vision par ordinateur, par Gountande KOMBATE.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b34b8'/><path d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' fill='none' stroke='%23ffd23f' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bande">
+  <nav aria-label="Navigation"><a class="nom" href="https://richkombate.github.io/">Gountande KOMBATE</a><a href="#scores">Scores</a><a href="https://github.com/richkombate/EcoVision-AI">Code sur GitHub</a></nav>
+  <h1>EcoVision repère les déchets sur vos photos</h1>
+  <p>Choisissez un exemple ou essayez avec votre propre photo. L'analyse se fait dans votre navigateur : la photo ne quitte pas votre appareil.</p>
+</header>
+
+<main>
+<section class="bande outil" aria-label="Démo">
+  <div class="scene" id="scene">
+    <canvas id="toile" role="img" aria-label="Photo analysée"></canvas>
+    <p id="etat" role="status"><span id="message">Chargement du modèle</span><progress id="avance" max="1" value="0"></progress></p>
+  </div>
+
+  <div class="panneau">
+    <div class="boutons">
+      <label class="bouton" for="fichier">Choisir une photo<input type="file" id="fichier" accept="image/*"></label>
+      <label class="bouton second mobile" for="camera">Prendre une photo<input type="file" id="camera" accept="image/*" capture="environment"></label>
+    </div>
+    <p class="note bureau">Vous pouvez aussi glisser une photo sur l'image ou la coller.</p>
+    <div id="bilan" aria-live="polite"><p class="total"><strong id="nombre">…</strong> <span id="unite">déchets trouvés</span></p><ul id="liste"></ul><p class="note" id="mesures"></p></div>
+    <label for="conf">Certitude minimale <output id="confv" for="conf"></output></label>
+    <input type="range" id="conf" min="0.05" max="0.9" step="0.01">
+    <label for="condition">Tester une photo dégradée</label>
+    <select id="condition">
+      <option value="none">Photo d'origine</option><option value="low_light">Faible lumière</option><option value="overexposure">Surexposition</option>
+      <option value="gaussian_blur">Flou</option><option value="gaussian_noise">Bruit du capteur</option><option value="downscale">Basse résolution</option>
+    </select>
+    <div id="choixmodele" hidden><label for="modele">Modèle</label><select id="modele"></select></div>
+    <button type="button" class="lien" id="telecharger">Télécharger l'image annotée</button>
+  </div>
+
+  <div class="exemples" id="exemples" role="group" aria-label="Photos d'exemple"></div>
+</section>
+
+<section class="fond" id="scores"><div class="bande deux">
+  <div>
+    <h2>Meilleur sur les bouteilles, encore fragile sur le reste</h2>
+    <p id="phrase"></p>
+    <p>Le modèle est un YOLO11n, entraîné par transfert sur <a href="http://tacodataset.org/">TACO</a>, un jeu de 1&nbsp;500 photos de déchets prises en conditions réelles. Il se trompe donc parfois : un objet propre ressemble souvent à un déchet, et un mégot dans l'herbe lui échappe facilement.</p>
+  </div>
+  <div class="graphes">
+    <h3>Précision moyenne par catégorie <small>(AP à IoU 0,5)</small></h3><div id="ap" class="barres"></div>
+    <h3>Part des objets retrouvés selon leur taille</h3><div id="tailles" class="barres"></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="bande">
+  <p>Projet de <a href="https://richkombate.github.io/">Gountande KOMBATE</a>, Master IA et Big Data, Université de Lomé. <a href="https://github.com/richkombate/EcoVision-AI">Méthode, code et tests sur GitHub</a>.</p>
+  <p>Photos d'exemple : jeu TACO (Proença et Simões, 2020). Certaines ont pu servir à l'entraînement. Modèle Ultralytics YOLO11, exécuté avec ONNX Runtime Web.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -44,3 +44,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+
+# Démo web : modèle ONNX publié avec la page
+!docs/model/*.onnx
