@@ -14,7 +14,7 @@ Les commandes s'exécutent dans un terminal (PowerShell ou Git Bash sous Windows
    ```
 3. **Configurer votre identité** (elle apparaît dans l'historique des commits) :
    ```bash
-   git config --global user.name "Yokoti WOMBOURE"
+   git config --global user.name "Gountande KOMBATE"
    git config --global user.email "votre-email@exemple.com"   # l'email de votre compte GitHub
    git config --global init.defaultBranch main
    ```
